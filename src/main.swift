@@ -11,13 +11,7 @@ enum Config {
     static let intervalMinutes = 25.0
     static let breakSeconds = 25
     static let resumeHour = 8  // "Pause until tomorrow" ends at this hour
-    static let moves = [
-        "Slowly turn your head left, then right.",
-        "Roll your shoulders back five times.",
-        "Squeeze your shoulder blades together, then relax.",
-        "Look at something far away and drop your shoulders.",
-        "Stand up, or sit differently than you were.",
-    ]
+    static let message = "Turn your head, roll your shoulders, change posture!"
 }
 
 final class AppDelegate: NSObject, NSApplicationDelegate {
@@ -25,8 +19,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private let statusLine = NSMenuItem(title: "Starting", action: nil, keyEquivalent: "")
     private var schedule = Schedule(interval: Config.intervalMinutes * 60,
                                     breakSeconds: Config.breakSeconds,
-                                    resumeHour: Config.resumeHour,
-                                    moveCount: Config.moves.count)
+                                    resumeHour: Config.resumeHour)
     private var panel: NSPanel?
     private var countdownLabel: NSTextField?
 
@@ -114,7 +107,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     private func openPanel() {
-        let message = NSTextField(wrappingLabelWithString: Config.moves[schedule.moveIndex])
+        let message = NSTextField(wrappingLabelWithString: Config.message)
         message.font = .systemFont(ofSize: 20, weight: .medium)
         message.alignment = .center
         message.preferredMaxLayoutWidth = 360

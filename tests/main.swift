@@ -32,7 +32,7 @@ func date(_ y: Int, _ mo: Int, _ d: Int, _ h: Int, _ mi: Int = 0) -> Date {
 /// A schedule plus a pretend clock.
 struct Sim {
     var now = date(2026, 1, 5, 9)
-    var s = Schedule(interval: 1500, breakSeconds: 25, resumeHour: 8, moveCount: 5,
+    var s = Schedule(interval: 1500, breakSeconds: 25, resumeHour: 8,
                      calendar: newYork)
 
     init() { s.restart(now: now) }
@@ -76,18 +76,6 @@ test("starting a break during a break does nothing") {
     t.run(10)
     t.s.startBreak()
     expect(t.s.breakRemaining, 15, "countdown not reset")
-    expect(t.s.moveIndex, 0, "movement not advanced")
-}
-
-test("movements rotate in order and wrap around") {
-    var t = Sim()
-    var seen: [Int] = []
-    for _ in 0..<7 {
-        t.s.startBreak()
-        seen.append(t.s.moveIndex)
-        t.s.endBreak(now: t.now)
-    }
-    expect(seen, [0, 1, 2, 3, 4, 0, 1], "order")
 }
 
 test("pause closes an open break, and a full interval follows it") {

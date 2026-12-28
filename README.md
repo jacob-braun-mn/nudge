@@ -1,7 +1,7 @@
 # nudge
 
 A tiny menu bar break reminder for macOS. Every 25 minutes it shows a small
-window with one neck, shoulder or posture movement and a 25-second countdown.
+window reminding you to move and change posture, with a 25-second countdown.
 Then it gets out of the way.
 
 ## Security and privacy
@@ -62,7 +62,7 @@ quit. The icon changes to ⏸ while paused.
 - **Pause until tomorrow** ends at 8 AM on the next calendar day. If you choose
   it after midnight, it skips the day that just began.
 
-## Change the timing or movements
+## Change the timing or message
 
 Edit `Config` at the top of `src/main.swift`, quit nudge, run `make install`, and
 start it again.

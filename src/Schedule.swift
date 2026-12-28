@@ -7,22 +7,18 @@ struct Schedule {
     let interval: TimeInterval
     let breakSeconds: Int
     let resumeHour: Int
-    let moveCount: Int
     let calendar: Calendar
 
     private(set) var nextBreak = Date.distantFuture
     private(set) var pausedUntil: Date?
     private(set) var breakRemaining: Int?  // seconds left, or nil when no break is showing
-    private(set) var moveIndex = 0         // which movement the current break shows
-    private var nextMove = 0
     private var displayAsleep = false
 
-    init(interval: TimeInterval, breakSeconds: Int, resumeHour: Int, moveCount: Int,
+    init(interval: TimeInterval, breakSeconds: Int, resumeHour: Int,
          calendar: Calendar = .current) {
         self.interval = interval
         self.breakSeconds = breakSeconds
         self.resumeHour = resumeHour
-        self.moveCount = moveCount
         self.calendar = calendar
     }
 
@@ -51,8 +47,6 @@ struct Schedule {
     mutating func startBreak() {
         if breakRemaining != nil { return }
         breakRemaining = breakSeconds
-        moveIndex = nextMove
-        nextMove = (nextMove + 1) % moveCount
     }
 
     mutating func endBreak(now: Date) {
