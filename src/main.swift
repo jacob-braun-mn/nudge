@@ -116,9 +116,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         countdown.font = .monospacedDigitSystemFont(ofSize: 16, weight: .regular)
         countdownLabel = countdown
 
-        let skip = NSButton(title: "Skip", target: self, action: #selector(endBreak))
+        let done = NSButton(title: "Done", target: self, action: #selector(endBreak))
 
-        let stack = NSStackView(views: [message, countdown, skip])
+        let stack = NSStackView(views: [message, countdown, done])
         stack.orientation = .vertical
         stack.alignment = .centerX
         stack.spacing = 14

@@ -62,11 +62,11 @@ test("break ends after 25 seconds, then a full interval starts") {
     t.run(1); expect(t.showing, true, "second break")
 }
 
-test("skip closes the break and starts a full interval") {
+test("done closes the break and starts a full interval") {
     var t = Sim()
     t.run(1505)
-    t.s.endBreak(now: t.now); expect(t.showing, false, "showing after skip")
-    t.run(1499); expect(t.showing, false, "showing early after skip")
+    t.s.endBreak(now: t.now); expect(t.showing, false, "showing after done")
+    t.run(1499); expect(t.showing, false, "showing early after done")
     t.run(1); expect(t.showing, true, "next break")
 }
 
