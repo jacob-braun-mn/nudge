@@ -88,3 +88,7 @@ Check these by hand after changing the popup:
 ## Uninstall
 
 Quit nudge, delete `~/.local/bin/nudge`, and remove the function from `~/.zshrc`.
+
+## License
+
+[MIT](LICENSE)
